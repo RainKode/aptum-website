@@ -1,0 +1,27 @@
+node_modules
+
+# WordPress sensitive files
+foundation/wp-content/plugins/
+foundation/wp-content/uploads/
+foundation/wp-content/cache/
+foundation/wp-content/upgrade/
+foundation/wp-content/backup-db/
+foundation/wp-content/advanced-cache.php
+foundation/wp-content/wp-cache-config.php
+foundation/wp-content/object-cache.php
+foundation/wp-config.php
+
+# Build outputs
+dist/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

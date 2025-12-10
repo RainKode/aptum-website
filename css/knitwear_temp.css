@@ -1,0 +1,323 @@
+/* ===========================
+   Knitwear Showcase Section
+   =========================== */
+.knitwear-showcase {
+    --slider-gap: 1.25rem;
+    --slider-speed: 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --slider-closed: 5rem;
+    --slider-open: 30rem;
+    --slider-accent: #ff6b35;
+
+    background: #07090d;
+    color: #c5c7ce;
+    padding: 80px 20px;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    /* Ensure Inter is available or fallback */
+}
+
+.knitwear-head {
+    max-width: 1400px;
+    margin: auto;
+    padding: 0 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+}
+
+.knitwear-head h2 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    color: #fff;
+    margin: 0;
+}
+
+@media (min-width: 1024px) {
+    .knitwear-head h2 {
+        font-size: 2.25rem;
+    }
+}
+
+.knitwear-nav-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.knitwear-nav-btn:hover {
+    background: var(--slider-accent);
+}
+
+.knitwear-nav-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.knitwear-slider {
+    max-width: 1400px;
+    margin: auto;
+    overflow: hidden;
+}
+
+.knitwear-controls {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+}
+
+.knitwear-track {
+    display: flex;
+    gap: var(--slider-gap);
+    align-items: flex-start;
+    justify-content: center;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 40px;
+}
+
+.knitwear-track::-webkit-scrollbar {
+    display: none;
+}
+
+.knitwear-card {
+    position: relative;
+    flex: 0 0 var(--slider-closed);
+    height: 26rem;
+    border-radius: 1rem;
+    overflow: hidden;
+    cursor: pointer;
+    transition: flex-basis var(--slider-speed), transform var(--slider-speed);
+}
+
+.knitwear-card[active] {
+    flex-basis: var(--slider-open);
+    transform: translateY(-6px);
+    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.45);
+}
+
+.knitwear-card__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.75) saturate(75%);
+    transition: filter 0.3s, transform var(--slider-speed);
+}
+
+.knitwear-card:hover .knitwear-card__bg {
+    filter: brightness(0.9) saturate(100%);
+    transform: scale(1.06);
+}
+
+.knitwear-card__content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0;
+    background: linear-gradient(transparent 40%, rgba(0, 0, 0, 0.85) 100%);
+    z-index: 2;
+}
+
+.knitwear-card__title {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.35rem;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+.knitwear-card__thumb,
+.knitwear-card__desc,
+.knitwear-card__btn,
+.knitwear-card__tagline {
+    display: none;
+}
+
+.knitwear-card[active] .knitwear-card__content {
+    flex-direction: row;
+    align-items: center;
+    padding: 1.2rem 2rem;
+    gap: 1.1rem;
+}
+
+.knitwear-card[active] .knitwear-card__title {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: 2.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.knitwear-card[active] .knitwear-card__thumb,
+.knitwear-card[active] .knitwear-card__desc,
+.knitwear-card[active] .knitwear-card__btn,
+.knitwear-card[active] .knitwear-card__tagline {
+    display: block;
+}
+
+.knitwear-card__thumb {
+    width: 133px;
+    height: 269px;
+    border-radius: 0.45rem;
+    object-fit: cover;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+}
+
+.knitwear-card__tagline {
+    color: var(--slider-accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.knitwear-card__desc {
+    color: #ddd;
+    font-size: 1rem;
+    line-height: 1.4;
+    max-width: 20rem;
+}
+
+.knitwear-card__btn {
+    padding: 0.55rem 1.3rem;
+    border: none;
+    border-radius: 9999px;
+    background: var(--slider-accent);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1rem;
+}
+
+.knitwear-card__btn:hover {
+    background: #ff824f;
+}
+
+.knitwear-dots {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.knitwear-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.knitwear-dot.active {
+    background: var(--slider-accent);
+    transform: scale(1.2);
+}
+
+@media (max-width: 767px) {
+    .knitwear-showcase {
+        --slider-closed: 4rem;
+        --slider-open: 22rem;
+        padding: 50px 20px 30px;
+    }
+
+    .knitwear-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 0 0 20px;
+    }
+
+    .knitwear-track {
+        flex-direction: column;
+        scroll-snap-type: y mandatory;
+        align-items: center;
+        justify-content: flex-start;
+        padding-bottom: 0;
+        gap: 0.8rem;
+    }
+
+    .knitwear-card {
+        height: auto;
+        min-height: 80px;
+        flex: 0 0 auto;
+        width: 100%;
+        scroll-snap-align: start;
+    }
+
+    .knitwear-card[active] {
+        min-height: 300px;
+        transform: none;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .knitwear-card__title {
+        font-size: 1.1rem;
+        writing-mode: horizontal-tb;
+        transform: none;
+        text-align: center;
+        padding-inline: 0.3rem;
+    }
+
+    .knitwear-card__content {
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 1rem;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .knitwear-card[active] .knitwear-card__content {
+        align-items: flex-start;
+        padding: 1.5rem;
+        flex-wrap: wrap;
+    }
+
+    .knitwear-card[active] .knitwear-card__thumb {
+        width: 100px;
+        height: 140px;
+        margin-bottom: 0;
+    }
+
+    .knitwear-card[active] .knitwear-card__title {
+        font-size: 1.5rem;
+        margin-top: 0;
+        text-align: left;
+    }
+
+    .knitwear-card[active] .knitwear-card__desc {
+        font-size: 0.95rem;
+        max-width: 100%;
+    }
+
+    .knitwear-dots {
+        display: none;
+    }
+
+    .knitwear-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+}

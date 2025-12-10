@@ -1,0 +1,101 @@
+/* ===========================
+   ScrollGallery Component
+   Scroll-driven image gallery with clip-path reveal
+   =========================== */
+
+/* CSS Custom Property for scroll progress */
+@property --k {
+  syntax: '<number>';
+  initial-value: 0;
+  inherits: true;
+}
+
+/* Container - takes up scroll height */
+.scroll-gallery {
+  display: grid;
+  height: 400dvh;
+  animation: scroll-gallery-k 1s linear both;
+  animation-timeline: scroll();
+}
+
+@keyframes scroll-gallery-k {
+  100% { --k: 1; }
+}
+
+/* Main grid container */
+.scroll-gallery__main {
+  --g: 1em;
+  
+  display: grid;
+  box-sizing: border-box;
+  grid-gap: var(--g);
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  overflow: hidden;
+  position: sticky;
+  top: 0;
+  padding: var(--g);
+  height: 100dvh;
+}
+
+/* Base image styles */
+.scroll-gallery__img {
+  --_j: var(--j, 0);
+  --p: calc(2 * var(--_j) + 1);
+  --s: sign(var(--_j) - 0.5);
+  
+  grid-area: 2 / var(--p);
+  justify-self: var(--j, end);
+  contain: size;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--g);
+}
+
+/* Images on the right side */
+.scroll-gallery__img:nth-child(n + 3) {
+  --j: 1;
+}
+
+/* Featured image - center with clip-path reveal */
+.scroll-gallery__img--feat {
+  grid-area: 1 / 1 / -1 / -1;
+  clip-path: inset(0 calc(min(1, 2 * var(--k)) * (100% + var(--g)) / 3) round var(--g));
+}
+
+/* Non-featured images - translate based on scroll */
+.scroll-gallery__img:not(.scroll-gallery__img--feat) {
+  --d: calc(clamp(0, var(--i) + (1 - 2 * var(--k)) * (var(--n) - 1), 1) * 33cqw);
+  translate: calc(var(--s) * var(--d)) calc(0.5 * var(--d));
+}
+
+/* Middle images - slightly smaller */
+.scroll-gallery__img--mid {
+  width: 80%;
+}
+
+/* Corner/end images */
+.scroll-gallery__img--end {
+  grid-area: var(--p) / var(--p);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .scroll-gallery__main {
+    --g: 0.5em;
+  }
+  
+  .scroll-gallery__img--mid {
+    width: 85%;
+  }
+}
+
+@media (max-width: 480px) {
+  .scroll-gallery {
+    height: 300dvh;
+  }
+  
+  .scroll-gallery__main {
+    --g: 0.35em;
+  }
+}
